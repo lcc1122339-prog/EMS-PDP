@@ -1,4 +1,4 @@
-EMS-PDP 五组实验代码（8核并行版）
+EMS-PDP 五组实验代码
 ================================
 
 一、虚拟机与并行设置
@@ -9,11 +9,6 @@ EMS-PDP 五组实验代码（8核并行版）
 每个工作进程单独初始化 Charm-Crypto 的 PairingGroup("SS512")；
 主进程只传递序列化群元素和普通 Python 数据，不跨进程共享 PairingGroup 对象。
 
-每份实验脚本开头均有：
-    N_WORKERS = 8
-
-如果以后调整虚拟机核心数，只需同步修改各脚本中的 N_WORKERS。
-
 注意：进程池会启动 8 个工作进程，但某一阶段实际能否让 8 个核心同时繁忙，
 取决于该阶段是否存在至少 8 个相互独立的任务。比如陷门查询只有 2 个关键字时，
 最多只有 2 个关键字级任务可并行，不能为了显示 100% CPU 而重复计算并污染实验数据。
@@ -22,7 +17,7 @@ EMS-PDP 五组实验代码（8核并行版）
 二、文件列表
 ------------
 bench_common.py
-    公共密码学操作、SS512 上下文序列化、8进程池及并行任务分发。
+    公共密码学操作、SS512 上下文序列化。
 
 exp1_tag_generation.py
     实验1：Tag Generation。
@@ -64,10 +59,6 @@ Python：Python 3
     python3 exp4_search.py
     python3 exp5_proof_generation_verification.py
 
-运行前可在 Ubuntu 终端检查虚拟机是否识别到8个逻辑CPU：
-    nproc
-    lscpu | grep -E '^CPU\(s\)|^Thread|^Core|^Socket'
-预期 nproc 输出为 8。若不是8，请先检查虚拟机的处理器配置。
 
 五、性能计时口径
 ----------------
